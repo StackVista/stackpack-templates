@@ -19,16 +19,16 @@ nodes:
         - filterId: "cluster"
       highlight:
         title: "Checkout instance"
-        # Most fields (Namespace / Instance ID / Version) are inherited from
+        # Most fields (Namespace / Instance ID / Version / Runtime) are inherited from
         # microservice.sty; here we add the Go runtime version to show a
-        # checkout-specific field pulled straight from an OTel resource tag.
+        # checkout-specific field read from a property set by the component mapping.
         fields:
           - fieldId: "runtime"
             title: "Runtime version"
             order: 60.0
             projection:
               _type: TextProjection
-              value: "tags.singleValue('process.runtime.version')"
+              value: "properties['runtime.version']"
         provisioning:
           topologySourceSelector: "source.mapping.identifier == 'urn:stackpack:<< .Name >>:otel-component-mapping:microservice'"
           showConfiguration: false
