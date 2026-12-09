@@ -109,6 +109,12 @@ nodes:
             projection:
               _type: TextProjection
               value: "tags.singleValue('service.version')"
+          - fieldId: "runtime-name"
+            title: "Runtime"
+            order: 65.0
+            projection:
+              _type: TextProjection
+              value: "properties['runtime.name']"
           - fieldId: "labels"
             title: "Labels"
             order: 10.0

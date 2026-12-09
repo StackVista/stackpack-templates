@@ -56,6 +56,13 @@ nodes:
         tags:
           - source: "resource.attributes['service.version']"
             target: "service.version"
+        # Properties are shown by presentations and read by monitors as properties['<key>'],
+        # but unlike tags they are not indexed. Use them for values nobody searches on,
+        # such as runtime details. A pattern copies every matching attribute, as with tags.
+        properties:
+          - source: "resource.attributes"
+            pattern: "process\\.runtime\\.(.*)"
+            target: "runtime.${1}"
     expireAfter: 900000
     # Deliberately BELOW the generic OTel service-instance mapping (specificity 210)
     # so the merged component keeps the primary typeName "otel service instance". That

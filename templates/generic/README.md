@@ -175,6 +175,9 @@ custom integration:
    with a stable URN and a type. Every demo service instance is a `microservice`,
    so many instances share one type. `output.required.additionalIdentifiers`
    claims the generic OpenTelemetry service-instance URN so the components merge.
+   `tags` become searchable labels; `properties` hold values that presentations
+   and monitors read (`properties['<key>']`) but that are not indexed, such as
+   the runtime name and version shown on the microservice highlight page.
 2. **Relation** (`relation-mappings/`) — connects two components into a topology.
    The two examples use two signals: `checkout-to-cart.sty` reads the
    service-graph **metric** (for the synchronous checkout instance → cart instance
