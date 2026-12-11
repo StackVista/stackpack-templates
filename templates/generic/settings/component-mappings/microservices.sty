@@ -39,30 +39,38 @@ nodes:
         additionalIdentifiers:
           - "'urn:opentelemetry:namespace/' + vars.namespace + ':service/' + vars.service + ':serviceInstance/' + vars.instanceId"
         tags:
-          - source: "'<< .Name >>'"
+          - kind: value
+            source: "'<< .Name >>'"
             target: "stackpack"
-          - source: "vars.service"
+          - kind: value
+            source: "vars.service"
             target: "service.name"
-          - source: "vars.namespace"
+          - kind: value
+            source: "vars.namespace"
             target: "service.namespace"
-          - source: "vars.instanceId"
+          - kind: value
+            source: "vars.instanceId"
             target: "service.instance.id"
-          - source: "vars.clusterName"
+          - kind: value
+            source: "vars.clusterName"
             target: "cluster-name"
-          - source: "resource.attributes"
-            pattern: "telemetry.sdk\\.(.*)"
-            target: "telemetry.sdk.${1}"
+          - kind: entries
+            source: "resource.attributes"
+            keyPattern: "telemetry.sdk\\.(.*)"
+            targetTemplate: "telemetry.sdk.${1}"
       optional:
         tags:
-          - source: "resource.attributes['service.version']"
+          - kind: value
+            source: "resource.attributes['service.version']"
             target: "service.version"
         # Properties are shown by presentations and read by monitors as properties['<key>'],
         # but unlike tags they are not indexed. Use them for values nobody searches on,
-        # such as runtime details. A pattern copies every matching attribute, as with tags.
+        # such as runtime details. `kind: entries` copies every matching attribute, as with tags.
         properties:
-          - source: "resource.attributes"
-            pattern: "process\\.runtime\\.(.*)"
-            target: "runtime.${1}"
+          - kind: entries
+            source: "resource.attributes"
+            keyPattern: "process\\.runtime\\.(.*)"
+            targetTemplate: "runtime.${1}"
     expireAfter: 900000
     # Deliberately BELOW the generic OTel service-instance mapping (specificity 210)
     # so the merged component keeps the primary typeName "otel service instance". That

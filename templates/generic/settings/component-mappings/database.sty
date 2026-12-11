@@ -30,20 +30,26 @@ nodes:
         additionalIdentifiers:
           - "'urn:opentelemetry:namespace/' + vars.namespace + ':service/' + vars.service"
         tags:
-          - source: "'<< .Name >>'"
+          - kind: value
+            source: "'<< .Name >>'"
             target: "stackpack"
-          - source: "vars.service"
+          - kind: value
+            source: "vars.service"
             target: "service.name"
-          - source: "vars.namespace"
+          - kind: value
+            source: "vars.namespace"
             target: "service.namespace"
-          - source: "vars.clusterName"
+          - kind: value
+            source: "vars.clusterName"
             target: "cluster-name"
-          - source: "resource.attributes"
-            pattern: "telemetry.sdk\\.(.*)"
-            target: "telemetry.sdk.${1}"
+          - kind: entries
+            source: "resource.attributes"
+            keyPattern: "telemetry.sdk\\.(.*)"
+            targetTemplate: "telemetry.sdk.${1}"
       optional:
         tags:
-          - source: "resource.attributes['service.version']"
+          - kind: value
+            source: "resource.attributes['service.version']"
             target: "service.version"
     expireAfter: 900000
     # Deliberately BELOW the generic OTel service mapping (specificity 200) so the
